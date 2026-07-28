@@ -13,12 +13,11 @@ def build_padding_mask(lengths):
     return mask.bool()
 
 
-class TTSCollator:
+def TTSCollator():
+    tokenizer=Tokenizer()
 
     def _collate_fn(batch):
-
-        tokenizer=Tokenizer()
-
+        
         transcripts=[tokenizer.encode(item[0]) for item in batch]
         mels=[item[1] for item in batch]
 
