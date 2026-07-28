@@ -109,9 +109,7 @@ class AudioMelProcessing:
 
         if do_normalize:
 
-            print(mel.min(),mel.max())
             mel=normalize(mel,min_db=self.min_db,max_abs_val=self.max_abs_val)
-            print(mel.min(),mel.max())
 
         return mel
     
