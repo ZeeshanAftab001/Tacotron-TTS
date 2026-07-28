@@ -1,6 +1,6 @@
 import torch
 
-
+# class to create random batches
 class BatchSampler:
     def __init__(self, dataset, batch_size, drop_last=False):
         self.sampler = torch.utils.data.SequentialSampler(dataset)
