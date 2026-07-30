@@ -139,7 +139,7 @@ class AudioMelProcessing:
 if __name__ == "__main__":
 
     amp=AudioMelProcessing()
-    path_to_audio=r"C:\Users\Zeeshan\Desktop\LJSpeech-1.1\wavs\LJ018-0306.wav"
+    path_to_audio=r"C:\Users\Zeeshan\Desktop\urdu_tacotron_dataset_tool (2)\urdu_tacotron_dataset_tool\sentence_packs\wavs\000001.wav"
     audio=load_wav(path_to_audio)
     mel=amp.audio_2_mel(audio)
     plt.imshow(mel)
