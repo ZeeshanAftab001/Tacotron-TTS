@@ -52,3 +52,38 @@ class ConvNorm(nn.Module):
 
     def forward(self,X):
         return self.conv(X)
+
+
+
+class PreNet(nn.Module):
+
+    def __init__(self,
+                input_dim,
+                prenet_depth,
+                prenet_dim,
+                dropout_p=0.5,
+                ):
+        super().__init__()
+
+        self.dropout_p=dropout_p
+
+        dims = [input_dim] + [prenet_dim] * prenet_depth # [128] + [256] * 2 -> [128,256,256]
+
+        self.layers=nn.ModuleList()
+        for input_dim,output_dim in zip(dims[:-1],dims[1:]): # -> (128,256),(256,256)
+            self.layers.append(
+                nn.Sequential(
+                                LinearNorm(
+                                    input_dim,
+                                    output_dim,
+                                    bias=False,
+                                    w_init_gain="relu"
+                                ),
+                                nn.ReLU()
+                            )
+            )
+
+    def forward(self,X):
+        for layer in self.layers:
+            X=F.dropout(layer(X),p=self.dropout_p,training=True)
+        return X
