@@ -81,9 +81,46 @@ class PreNet(nn.Module):
                                 ),
                                 nn.ReLU()
                             )
-            )
+                        )
 
     def forward(self,X):
+
         for layer in self.layers:
             X=F.dropout(layer(X),p=self.dropout_p,training=True)
+            
         return X
+
+
+
+class LocationLayer(nn.Module):
+
+    def __init__(self,
+                attention_n_filters,
+                attention_kernel_size,
+                attention_dim,
+                ):
+        super().__init__()
+
+        self.conv=ConvNorm(
+            2,
+            attention_n_filters,
+            attention_kernel_size,
+            padding="same",
+            bias=False
+        )
+
+        self.attention_proj=LinearNorm(
+            attention_n_filters,
+            attention_dim,
+            bias=False,
+            w_init_gain="tanh"
+        )
+
+
+    def forward(self,cumulative_attention_weights ):
+
+        cumulative_attention_weights = self.conv(cumulative_attention_weights).transpose(1,2) 
+
+        cumulative_attention_weights = self.attention_proj(cumulative_attention_weights) # convert 31 to 128
+
+        return cumulative_attention_weights
