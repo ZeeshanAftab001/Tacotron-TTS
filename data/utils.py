@@ -89,21 +89,21 @@ class AudioMelProcessing:
 
     def audio_2_mel(self,audio,do_normalize=True):
 
-        spectogram=torch.stft(
+        spectrogram=torch.stft(
             input=audio,
             n_fft=self.n_fft,
             hop_length=self.hop_size,
             win_length=self.window_size,
-            window=torch.hann_window(window_length=self.window_size),
+            window=torch.hann_window(self.window_size).to(audio.device), 
             center=self.center,
             pad_mode="reflect",
             return_complex=True,
             normalized=False
             )
 
-        spectogram=torch.abs(spectogram)
+        spectrogram=torch.abs(spectrogram)
 
-        mel=torch.matmul(self.spec2mel,spectogram)
+        mel = torch.matmul(self.spec2mel.to(spectrogram.device), spectrogram)
 
         mel=amp_to_db(mel,self.min_db)
 
@@ -119,9 +119,9 @@ class AudioMelProcessing:
             mel=denormalize(mel,min_db=self.min_db,max_abs_val=self.max_abs_val)
 
         mel=db_to_amp(mel)
-        spectogram=torch.matmul(self.mel2spec,mel).numpy()
+        spectrogram = torch.matmul(self.mel2spec.to(mel.device), mel).cpu().numpy()
         audio=librosa.griffinlim(
-            S=spectogram,
+            S=spectrogram,
             n_iter=graffin_lim_iters,
             n_fft=self.n_fft,
             hop_length=self.hop_size,

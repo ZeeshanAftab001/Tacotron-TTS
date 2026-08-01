@@ -1,9 +1,9 @@
-from config import config
-from attention import LocalSensitiveAttention
-from layers import LinearNorm,ConvNorm,LocationLayer
-from encoder import Encoder
-from decoder import Decoder
-from model import Tacotron
+from .config import config
+from .attention import LocalSensitiveAttention
+from .layers import LinearNorm, ConvNorm, LocationLayer
+from .encoder import Encoder
+from .decoder import Decoder
+from .model import Tacotron2
 
 
 __all__=[
@@ -14,5 +14,5 @@ __all__=[
     "LocationLayer",
     "Encoder",
     "Decoder",
-    "Tacotron",
+    "Tacotron2",
 ]

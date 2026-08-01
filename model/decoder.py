@@ -1,9 +1,9 @@
 import torch.nn as nn
 import torch.nn.functional as F
 import torch
-from layers import PreNet,LinearNorm,ConvNorm,PostNet
-from config import config
-from attention import LocalSensitiveAttention
+from .layers import PreNet, LinearNorm, ConvNorm, PostNet
+from .config import config
+from .attention import LocalSensitiveAttention
 
 class Decoder(nn.Module):
 

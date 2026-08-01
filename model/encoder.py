@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from model.layers import ConvNorm
+from .layers import ConvNorm
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 
@@ -48,12 +48,12 @@ class Encoder(nn.Module):
     def forward(self,X,input_lengths=None):
 
         out=self.embedding(X)
-        out=out.reshape(1,2) # to get the output in (batch,character_embed_dim,sequence_length) as convolutions require data in this format
+        out=out.transpose(1,2) # to get the output in (batch,character_embed_dim,sequence_length) as convolutions require data in this format
 
         batch_size,channels,seq_length = out.shape
 
         if input_lengths is None : 
-            input_length=torch.full((batch_size,),fill_value=seq_length)
+            input_lengths = torch.full((batch_size, ), fill_value=seq_length, device=X.device)
 
         for conv in self.convolutions : 
             out=conv(out)
@@ -62,7 +62,7 @@ class Encoder(nn.Module):
 
         # Pack Padded Sequence so LSTM doesnt Process Pad Tokens 
         # This requires data to be sorted in longest to shortest
-        out = pack_padded_sequence(out, input_lengths, batch_first=True)
+        out = pack_padded_sequence(out, input_lengths.cpu(), batch_first=True)
 
         out, _ = self.lstm(out)
 

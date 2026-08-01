@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from model.layers import LinearNorm,LocationLayer
+from .layers import LinearNorm, LocationLayer
 import torch.nn.functional as F
 
 
@@ -9,8 +9,8 @@ class LocalSensitiveAttention(nn.Module):
 
     def __init__(self,
                 attention_dim,
-                encoder_hidden_dim,
-                decoder_hidden_dim,
+                encoder_hidden_size,
+                decoder_hidden_size,
                 attention_n_filters,
                 attention_kernel_size
                 ):
@@ -18,13 +18,13 @@ class LocalSensitiveAttention(nn.Module):
         super().__init__()
 
         self.enc_proj=LinearNorm(  # convert encoder hidden state (256) to 128
-            encoder_hidden_dim,
+            encoder_hidden_size,
             attention_dim,
             bias=False,
             w_init_gain="tanh"
         )
         self.dec_proj=LinearNorm( # convert encoder hidden state (1024) to 128
-            decoder_hidden_dim,
+            decoder_hidden_size,
             attention_dim,
             bias=True,
             w_init_gain="tanh"
