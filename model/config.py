@@ -14,11 +14,11 @@ class Tacotron2Config:
     ### Encoder config ###
     encoder_kernel_size: int = 5
     encoder_n_convolutions: int = 3
-    encoder_embed_dim: int = 512
+    encoder_embed_dim: int = 512 # encoder hidden state -> each side as 256 as its bidirectional
     encoder_dropout_p: float = 0.5
     
     ### Decoder Config ###
-    decoder_embed_dim: int = 1024
+    decoder_embed_dim: int = 1024 # decoder hidden state
     decoder_prenet_dim: int = 256
     decoder_prenet_depth: int = 2
     decoder_prenet_dropout_p: float = 0.5
@@ -33,3 +33,6 @@ class Tacotron2Config:
     attention_location_n_filters: int = 32
     attention_location_kernel_size: int = 31
     attention_dropout_p: float = 0.1
+
+
+config=Tacotron2Config()

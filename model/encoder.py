@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from layers import ConvNorm
+from model.layers import ConvNorm
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 

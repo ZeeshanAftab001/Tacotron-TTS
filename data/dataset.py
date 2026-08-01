@@ -1,12 +1,12 @@
 import torch
 from torch.utils.data import Dataset
-from utils import load_wav,AudioMelProcessing
+from data.utils import load_wav,AudioMelProcessing
 import pandas as pd
 
 class TTSDataSet(Dataset):
 
     def __init__(self,
-                path_to_metadata=r"C:\Users\Zeeshan\Desktop\Tacotron-TTS\data\train.csv",
+                path_to_metadata=r"C:\Users\Zeeshan\Desktop\Tacotron-TTS\data\csv\train.csv",
                 n_mels=80,
                 n_fft=1024,
                 hop_size=256,

@@ -1,5 +1,5 @@
 import torch
-from tokenizer import Tokenizer
+from data.tokenizer import Tokenizer
 
 def build_padding_mask(lengths):
 

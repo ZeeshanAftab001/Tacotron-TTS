@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from layers import LinearNorm,LocationLayer
+from model.layers import LinearNorm,LocationLayer
 import torch.nn.functional as F
 
 
